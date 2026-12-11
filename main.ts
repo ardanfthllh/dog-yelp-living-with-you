@@ -38,6 +38,11 @@ function checkGate(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("review must be a single line");
   }
+  // A Yelp review opens with its star rating; guard the "4/5:" prefix
+  // so the format survives any later edit of the line.
+  if (!/^[1-5]\/5:/.test(text)) {
+    throw new Error("review must open with a star rating like 4/5:");
+  }
 }
 
 checkGate(REVIEW);
